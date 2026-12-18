@@ -31,6 +31,7 @@ jobs:
           test -n "$SIGNING_KEY"
           printf '%s' "$SIGNING_KEY" | base64 --decode > "$RUNNER_TEMP/tv-signing.jks"
           chmod 600 "$RUNNER_TEMP/tv-signing.jks"
+          printf "sdk.dir=%s\n" "$ANDROID_HOME" > local.properties
       - name: Build TV APKs
         env:
           TV_KEYSTORE_FILE: ${{ runner.temp }}/tv-signing.jks
