@@ -96,11 +96,23 @@ android {
         }
     }
 
+    signingConfigs {
+        ciRelease {
+            if (System.getenv('TV_KEYSTORE_FILE')) {
+                storeFile file(System.getenv('TV_KEYSTORE_FILE'))
+                storePassword System.getenv('TV_KEYSTORE_PASSWORD')
+                keyAlias 'codingriver-tv'
+                keyPassword System.getenv('TV_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
         }
         release {
+            if (System.getenv('TV_KEYSTORE_FILE')) signingConfig signingConfigs.ciRelease
             minifyEnabled true
         }
     }
